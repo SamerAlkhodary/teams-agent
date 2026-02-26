@@ -1,0 +1,76 @@
+{{- template "common.configmap" (list . "teams-agent.configmap") -}}
+{{- define "teams-agent.configmap" -}}
+{{- end }}
+
+---
+{{ template "common.secret" (list . "teams-agent.secret") -}}
+{{- define "teams-agent.secret" -}}
+{{- end }}
+---
+
+{{ template "common.serviceaccount" (list . "teams-agent.serviceaccount" ) -}}
+{{- define "teams-agent.serviceaccount" -}}
+{{- end }}
+
+---
+{{ template "common.networkpolicy" (list . "teams-agent.networkpolicy") -}}
+{{- define "teams-agent.networkpolicy" -}}
+{{- end }}
+
+---
+{{ template "common.sealedsecret" (list . "teams-agent.sealedsecret") -}}
+{{- define "teams-agent.sealedsecret" -}}
+{{- end }}
+
+---
+
+{{ template "common.service" (list . "teams-agent.service") -}}
+{{- define "teams-agent.service" -}}
+{{- end }}
+
+---
+{{ template "common.deployment" (list . "teams-agent.deployment") -}}
+{{- define "teams-agent.deployment" -}}
+metadata:
+  name: {{ template "common.fullname" . }}
+  labels:
+    qlik.encryption: "true"
+  annotations:
+    qlik.encryption.service: '{ "serviceS2SName": "teams-agent", "serviceDisplayName": "teams-agent", "serviceEncryptionContext": "teams-agent" }'
+spec:
+  template:
+    spec:
+      containers:
+        -
+{{ include "common.container" (list (set . "container" .Values.deployment.container) "teams-agent.deployment.container") | indent 8 }}
+{{- end }}
+
+
+{{- define "teams-agent.deployment.container" -}}
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+ports:
+  - name: http
+    containerPort: {{ .Values.service.port }}
+    protocol: TCP
+{{- end }}
+---
+{{ template "common.keyrequest" (list . "teams-agent.keyrequest") -}}
+{{- define "teams-agent.keyrequest" -}}
+{{- end }}
+
+---
+{{ template "common.keyssecret" (list . "teams-agent.keyssecret") -}}
+{{- define "teams-agent.keyssecret" -}}
+{{- end }}
+
+---
+{{ template "common.hpa" (list . "teams-agent.hpa") -}}
+{{- define "teams-agent.hpa" -}}
+{{- end }}

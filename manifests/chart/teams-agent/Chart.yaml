@@ -1,14 +1,14 @@
 apiVersion: v2
 description: >
-  Helm chart for {{template-agent}}
+  Helm chart for teams-agent
   capabilities for the Qlik.
-name: {{template-agent}}
+name: teams-agent
 version: 0.1.1
 keywords:
-  - {{template-agent}}
+  - teams-agent
 home: https://www.qlik.com
 sources:
-  - https://github.com/qlik-trial/{{template-agent}}
+  - https://github.com/qlik-trial/teams-agent
 dependencies:
   - name: qlikcommon
     version: 3.26.2
